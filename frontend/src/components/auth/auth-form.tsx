@@ -63,46 +63,51 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
   };
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-slate-50 via-indigo-50 to-white px-4 py-12">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(79,70,229,0.14),_transparent_34%),radial-gradient(circle_at_bottom_right,_rgba(168,85,247,0.12),_transparent_28%)]" />
-      <div className="relative grid w-full max-w-6xl gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
-        <section className="hidden animate-fade-up lg:block">
-          <div className="max-w-md space-y-8 rounded-[2rem] bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-500 p-10 text-white shadow-[0_30px_80px_rgba(79,70,229,0.28)]">
-            <div className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white/95 backdrop-blur">
+    <main className="min-h-screen bg-slate-50">
+      <div className="grid min-h-screen lg:grid-cols-2">
+        <section className="relative hidden overflow-hidden bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-500 lg:flex">
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.18),_transparent_28%),radial-gradient(circle_at_bottom_right,_rgba(255,255,255,0.12),_transparent_26%)]" />
+          <div className="relative flex w-full items-center px-16 py-14">
+            <div className="animate-fade-up max-w-lg">
+            <div className="inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm font-medium text-white backdrop-blur-md">
               TaskFlow
             </div>
-            <div className="space-y-5">
-              <h1 className="max-w-xs text-3xl font-semibold tracking-tight text-white lg:text-[2.75rem]">
-                Stay organized. Get things done.
+            <div className="mt-8">
+              <h1 className="max-w-md text-4xl font-bold tracking-tight text-white md:text-5xl">
+                Plan less. Do more.
               </h1>
-              <p className="max-w-sm text-base leading-7 text-white/80">
-                Organize personal tasks, stay logged in securely, and keep your
-                day moving with a clean workflow.
+              <p className="mt-4 max-w-md text-base leading-7 text-gray-200">
+                Stay on top of your tasks with a clean, distraction-free workflow.
               </p>
             </div>
-            <div className="grid gap-4 pt-4 text-sm text-white/80">
-              <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur">
-                Simple workflow management with secure authentication.
+            <div className="mt-6 space-y-3 text-sm text-white/90">
+              <div className="rounded-lg bg-white/10 px-4 py-3 backdrop-blur-md">
+                Fast and simple task management
               </div>
-              <div className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur">
-                Built for a clean, modern SaaS experience.
+              <div className="rounded-lg bg-white/10 px-4 py-3 backdrop-blur-md">
+                Secure authentication
+              </div>
+              <div className="rounded-lg bg-white/10 px-4 py-3 backdrop-blur-md">
+                Designed for focus and clarity
               </div>
             </div>
           </div>
+          </div>
         </section>
 
-        <div className="animate-fade-up w-full max-w-md rounded-[2rem] border border-white/80 bg-white p-8 shadow-lg transition duration-300 hover:-translate-y-1 hover:shadow-2xl lg:ml-auto lg:p-10">
+        <section className="flex items-center justify-center px-4 py-10 md:px-8">
+          <div className="animate-fade-up w-full max-w-md rounded-2xl bg-white p-8 shadow-xl transition-all duration-200 hover:shadow-2xl md:p-10">
           <div className="mb-10 space-y-3">
-            <p className="text-sm font-semibold uppercase tracking-[0.28em] text-primary">
-              TaskFlow
+            <p className="text-xs font-semibold uppercase tracking-[0.32em] text-indigo-600">
+              TASKFLOW
             </p>
-            <h1 className="text-3xl font-semibold tracking-tight text-slate-900">
+            <h1 className="text-2xl font-semibold text-slate-900">
               {mode === "login" ? "Welcome back" : "Create your account"}
             </h1>
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-gray-500">
               {mode === "login"
-                ? "Sign in to manage your personal tasks."
-                : "Register to start tracking your tasks."}
+                ? "Sign in to manage your tasks"
+                : "Register to start tracking your tasks"}
             </p>
           </div>
 
@@ -112,7 +117,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                 Email
               </label>
               <Input
-                className="rounded-lg px-4 py-3 focus:ring-4 focus:ring-indigo-100"
+                className="rounded-lg border-gray-200 px-4 py-3 focus:ring-2 focus:ring-indigo-500"
                 type="email"
                 placeholder="you@example.com"
                 {...register("email")}
@@ -127,7 +132,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
                 Password
               </label>
               <Input
-                className="rounded-lg px-4 py-3 focus:ring-4 focus:ring-indigo-100"
+                className="rounded-lg border-gray-200 px-4 py-3 focus:ring-2 focus:ring-indigo-500"
                 type="password"
                 placeholder="••••••••"
                 {...register("password")}
@@ -146,7 +151,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             ) : null}
 
             <Button
-              className="w-full rounded-full bg-gradient-to-r from-indigo-600 to-violet-500 shadow-lg hover:scale-105 hover:from-indigo-700 hover:to-violet-600"
+              className="w-full rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 py-3 text-white transition-all duration-200 hover:scale-105 hover:from-indigo-700 hover:to-purple-700"
               disabled={mutation.isPending}
               type="submit"
             >
@@ -162,13 +167,14 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
           <p className="mt-6 text-sm text-slate-500">
             {mode === "login" ? "Need an account?" : "Already registered?"}{" "}
             <Link
-              className="font-medium text-primary underline underline-offset-4"
+              className="font-medium text-indigo-600 hover:underline"
               href={mode === "login" ? "/register" : "/login"}
             >
               {mode === "login" ? "Register" : "Sign in"}
             </Link>
           </p>
-        </div>
+          </div>
+        </section>
       </div>
     </main>
   );
