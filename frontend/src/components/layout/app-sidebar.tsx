@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { Route } from "next";
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, ListTodo, LogOut } from "lucide-react";
 
@@ -13,8 +14,8 @@ type AppSidebarProps = {
 };
 
 const navigation = [
-  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-  { label: "Tasks", href: "/dashboard", icon: ListTodo },
+  { label: "Dashboard", href: "/dashboard" as Route, icon: LayoutDashboard },
+  { label: "Tasks", href: "/tasks" as Route, icon: ListTodo },
 ] as const;
 
 export function AppSidebar({ userEmail, onLogout }: AppSidebarProps) {
