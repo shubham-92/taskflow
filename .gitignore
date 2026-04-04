@@ -11,4 +11,4 @@ backend/dist
 backend/generated
 backend/prisma/migrations
 *.log
-
+*.tsbuildinfo
